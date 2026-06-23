@@ -1,4 +1,4 @@
-package com.example.news_kmp
+package com.example.news_kmp.di
 
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import com.example.news_kmp.data.NewsRepository
@@ -10,8 +10,8 @@ import com.example.news_kmp.domain.usecases.toNewsUseCases
 import com.example.news_kmp.presentation.home.HomeViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
-import org.koin.core.context.startKoin
 import org.koin.dsl.module
+
 
 fun newsModule(apiKey: String, databaseFactory: DatabaseFactory) = module {
     single<NewsDatabase> {
@@ -32,8 +32,4 @@ fun newsModule(apiKey: String, databaseFactory: DatabaseFactory) = module {
     }
     single { get<Repository>().toNewsUseCases() }
     factory { HomeViewModel(useCases = get()) }
-}
-
-fun initKoin(apiKey: String, databaseFactory: DatabaseFactory) = startKoin {
-    modules(newsModule(apiKey, databaseFactory))
 }
