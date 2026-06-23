@@ -10,8 +10,6 @@ import com.example.news_kmp.domain.usecases.toNewsUseCases
 import com.example.news_kmp.presentation.home.HomeViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
-import org.koin.core.component.KoinComponent
-import org.koin.core.component.get
 import org.koin.core.context.startKoin
 import org.koin.dsl.module
 
@@ -36,19 +34,6 @@ fun newsModule(apiKey: String, databaseFactory: DatabaseFactory) = module {
     factory { HomeViewModel(useCases = get()) }
 }
 
-object NewsKoin : KoinComponent {
-    private var isStarted = false
-
-    fun initialize(apiKey: String, databaseFactory: DatabaseFactory) {
-        if (isStarted) return
-
-        startKoin {
-            modules(newsModule(apiKey, databaseFactory))
-        }
-        isStarted = true
-    }
-
-    fun createHomeViewModel(): HomeViewModel {
-        return get()
-    }
+fun initKoin(apiKey: String, databaseFactory: DatabaseFactory) = startKoin {
+    modules(newsModule(apiKey, databaseFactory))
 }

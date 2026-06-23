@@ -1,5 +1,6 @@
 package com.example.news_kmp.presentation.home
 
+import androidx.lifecycle.ViewModel
 import com.example.news_kmp.domain.entities.Article
 import com.example.news_kmp.domain.usecases.NewsUseCases
 import kotlinx.coroutines.CoroutineScope
@@ -25,13 +26,9 @@ sealed interface HomeIntent {
     data class ToggleFavorite(val article: Article) : HomeIntent
 }
 
-fun interface DisposableHandle {
-    fun dispose()
-}
-
 class HomeViewModel(
     private val useCases: NewsUseCases
-) {
+): ViewModel() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val _state = MutableStateFlow(HomeState())
 
@@ -56,19 +53,6 @@ class HomeViewModel(
             HomeIntent.Retry -> refresh()
             is HomeIntent.ToggleFavorite -> toggleFavorite(intent.article)
         }
-    }
-
-    fun retry() = onIntent(HomeIntent.Retry)
-
-    fun toggleFavoriteArticle(article: Article) = onIntent(HomeIntent.ToggleFavorite(article))
-
-    fun watchState(onEach: (HomeState) -> Unit): DisposableHandle {
-        val job = state.onEach(onEach).launchIn(scope)
-        return DisposableHandle { job.cancel() }
-    }
-
-    fun clear() {
-        scope.coroutineContext[Job]?.cancel()
     }
 
     private fun refresh() {

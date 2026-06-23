@@ -6,9 +6,10 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.remember
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.news_kmp.data.local.DatabaseFactory
+import com.example.news_kmp.presentation.home.HomeViewModel
+import org.koin.compose.viewmodel.koinViewModel
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -17,13 +18,13 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             LaunchedEffect(Unit) {
-                NewsKoin.initialize(
+               initKoin(
                     apiKey = BuildConfig.NEWS_API_KEY,
                     databaseFactory = DatabaseFactory(this@MainActivity)
                 )
             }
 
-            val viewModel = remember { NewsKoin.createHomeViewModel() }
+            val viewModel = koinViewModel<HomeViewModel>()
             App(viewModel)
         }
     }
