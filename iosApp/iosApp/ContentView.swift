@@ -9,11 +9,11 @@ final class HomeObservableModel: ObservableObject {
 
     init() {
         let apiKey = Bundle.main.object(forInfoDictionaryKey: "NEWS_API_KEY") as? String ?? ""
-        let module = NewsAppModule(
+        NewsKoin.shared.initialize(
             apiKey: apiKey,
             databaseFactory: DatabaseFactory()
         )
-        viewModel = module.createHomeViewModel()
+        viewModel = NewsKoin.shared.createHomeViewModel()
         disposable = viewModel.watchState { [weak self] newState in
             DispatchQueue.main.async {
                 self?.state = newState
@@ -90,8 +90,7 @@ private struct ArticleRow: View {
                     .font(.system(size: 26, weight: .bold))
                     .lineLimit(3)
                     .foregroundStyle(.black)
-
-                Spacer(minLength: 4)
+                    .layoutPriority(1)
 
                 Button(action: onFavoriteTapped) {
                     Image(systemName: article.favorite ? "heart.fill" : "heart")

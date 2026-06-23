@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.news_kmp.data.local.DatabaseFactory
@@ -15,13 +16,14 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         setContent {
-            val module = remember {
-                NewsAppModule(
+            LaunchedEffect(Unit) {
+                NewsKoin.initialize(
                     apiKey = BuildConfig.NEWS_API_KEY,
-                    databaseFactory = DatabaseFactory(this)
+                    databaseFactory = DatabaseFactory(this@MainActivity)
                 )
             }
-            val viewModel = remember { module.createHomeViewModel() }
+
+            val viewModel = remember { NewsKoin.createHomeViewModel() }
             App(viewModel)
         }
     }
