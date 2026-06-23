@@ -5,10 +5,12 @@ import kotlinx.coroutines.flow.Flow
 
 interface Repository {
 
-    fun loadArticles(): Flow<List<Article>>
+    fun loadTopHeadlines(): Flow<List<Article>>
 
-    fun toggleFavouriteArticle(article: Article)
+    suspend fun refreshTopHeadlines()
 
-    fun getFavouriteArticles(): Flow<List<Article>>
+    suspend fun toggleFavoriteArticle(article: Article)
+
+    fun getFavoriteArticles(): Flow<List<Article>>
 
 }

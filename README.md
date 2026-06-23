@@ -18,6 +18,11 @@ This is a Kotlin Multiplatform project targeting Android, iOS.
 
 ### Running the apps
 
+Add the NewsAPI key without committing it:
+
+- Android: create `local.properties` in the project root and add `NEWS_API_KEY=your_key`.
+- iOS: create `iosApp/Configuration/Secrets.xcconfig` and add `NEWS_API_KEY=your_key`.
+
 Use the run configurations provided by the run widget in your IDE's toolbar. You can also use these commands and options:
 
 - Android app: `./gradlew :androidApp:assembleDebug`

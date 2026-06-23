@@ -1,13 +1,13 @@
 package com.example.news_kmp.domain.entities
 
 data class Article(
+    val id: String,
     val title: String,
-    val description: String,
+    val summary: String?,
     val url: String,
-    val urlToImage: String,
+    val imageUrl: String?,
     val publishedAt: String,
-    val content: String,
-    val isFavourite: Boolean
-) {
-
-}
+    val author: String?,
+    val content: String?,
+    val favorite: Boolean = false
+)
